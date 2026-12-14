@@ -1,32 +1,38 @@
 # The Pale Blue Dot
 
-Portfolio fotográfico servido por Python, con una experiencia visual de pantalla completa y formulario de contacto.
+Personal photography portfolio by Patricio Jiménez, combining a full-screen visual experience, image gallery and contact form with a Python HTTP backend.
 
-La entrada activa es `frontend/index.html`, que contiene la experiencia visual, galería, visor y contacto.
-La implementación React de `frontend/src/` y los archivos `app.js`/`styles.css` se conservan como prototipo anterior y no son la entrada servida por `backend/app.py`.
+[Photography portfolio](https://www.thepalebluedot.be)
 
-## Estructura
+## Architecture
 
-- frontend/index.html: entrada activa de la experiencia
-- backend/app.py: servidor HTTP Python que sirve la app y la API
+| Path | Purpose |
+| --- | --- |
+| `frontend/index.html` | Active web entry point, gallery, viewer and contact interface |
+| `backend/app.py` | Python HTTP server and API |
+| `frontend/src/` | Earlier React prototype, retained for reference |
+| `app.js` / `styles.css` | Earlier prototype assets, not the active entry point |
 
-## Requisitos
+## Run locally
 
-- Python 3.10+ (3.14 también funciona para esta implementación)
-
-## Arranque
+Requires Python 3.10 or later, according to the existing project documentation.
 
 ```bash
-cd D:\WebSite\Thepalebluedot
+git clone https://github.com/PatoPitaya/thepalebluedot.git
+cd thepalebluedot
 python backend/app.py
 ```
 
-Luego abre en el navegador:
+Open http://127.0.0.1:8000/ for the portfolio and http://127.0.0.1:8000/health for the API health endpoint.
 
-- http://127.0.0.1:8000/
-- http://127.0.0.1:8000/health para comprobar la API
+## Contact functionality
 
-## Funcionalidad
+The form sends name, email and message to `/api/contact`. The documented implementation stores inquiries in `backend/contact_messages.jsonl`. Before deploying, ensure this file and any credentials are excluded from version control and public serving. Do not use real contact details for local testing.
 
-- El formulario de contacto envía nombre, correo y mensaje a /api/contact.
-- Las consultas se guardan de forma privada en `backend/contact_messages.jsonl` y no se exponen mediante una API pública.
+## Development approach
+
+A personal photography and web-development project built through self-directed learning and AI-assisted coding. The active implementation is HTML and Python; React is an earlier prototype, not the currently served frontend.
+
+## Status
+
+The documentation describes the existing implementation. Deployment, security and runtime behavior have not been independently audited.
